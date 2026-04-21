@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DB2Model:DB2Procedure xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:DB2Model="http:///com/ibm/db/models/db2/db2.ecore"
+    xmlns:SQLDataTypes="http:///org/eclipse/datatools/modelbase/sql/datatypes.ecore" name="SP1"
+    language="SQL"
+    sqlDataAccess="MODIFIES_SQL_DATA"
+    security="SECURITY DB2"
+    implicitSchema="true"
+    changeState="2">
+  <parameters name="P_IN">
+    <containedType
+        xsi:type="SQLDataTypes:IntegerDataType"
+        name="INTEGER"
+        primitiveType="INTEGER"/>
+  </parameters>
+  <parameters name="P_OUT"
+      mode="OUT">
+    <containedType
+        xsi:type="SQLDataTypes:IntegerDataType"
+        name="INTEGER"
+        primitiveType="INTEGER"/>
+  </parameters>
+  <source xsi:type="DB2Model:DB2Source">
+    <clearBody><![CDATA[CREATE PROCEDURE SP1 (IN p_in INT, OUT p_out INT)
+-- DECLARE an input and output parameter
+P1: BEGIN
+-- Code an IF statement
+IF p_in = 1 THEN
+SET p_out = 2;
+ELSEIF p_in = 2 THEN
+SET p_out = 3;
+ELSE
+SET p_out = 4;
+END IF;
+END P1]]></clearBody>
+  </source>
+  <extendedOptions
+      preCompileOpts=""/>
+</DB2Model:DB2Procedure>
