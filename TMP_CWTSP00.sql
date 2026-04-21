@@ -1,0 +1,1 @@
+select count(*) from D2ITOOLS.V_PROYECTOS_CONCEDIBLES WITH UR;
